@@ -5,6 +5,7 @@
  document.querySelectorAll('.plate').forEach(plate=>plate.querySelectorAll('.phone').forEach((phone,index)=>{if(!phone.id)phone.id='screen-'+plate.id+'-'+index;}));
  const shared={groupQr:'assets/group-qr-demo.svg',previewKind:'activity',kind:'项目活动',organization:{name:'善行公益基金会'},parentProject:{name:'乡村阅读计划'},start:'2026-12-12T14:00',end:'2026-12-12T16:00',deadline:'2026-12-11T18:00',location:'公益交流中心',contact:'林晓',contactPhone:'13800000000',capacity:100,enrolled:12,donationOptions:'50,100,200',drawMin:1,drawMax:100};
  const examples={
+  'activity-one-yuan':{template:'捐款类',name:'捐一元 · 支持乡村阅读',amountModes:['preset'],donationOptions:'1',organization:{name:'示例公益基金会'}},
   'screen-project-activity-detail-0':{template:'报名类',name:'企业公益共建',amountModes:['preset','random','custom']},
   'action-detail':{previewKind:'action',kind:'公益行动',template:'报名类',name:'周末阅读志愿者招募',amountModes:['preset','random','custom']},
   'activity-news':{template:'宣发类',name:'阅读活动回顾',amountModes:['preset','custom'],donationOptions:'10,30,50'},

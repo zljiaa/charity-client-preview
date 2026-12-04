@@ -50,3 +50,7 @@ body[data-role="foundation"] .organization-editor-page #edit-form>.dialog-foot{p
  body[data-role="foundation"] .organization-editor-section[data-editor-section="基本资料"]>label{grid-template-columns:1fr;gap:4px}
 }
 
+
+.foundation-file-summary{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.foundation-file-summary button{flex:none;padding:0;min-height:0}
+.foundation-file-summary button[hidden]{display:none}

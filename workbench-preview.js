@@ -25,6 +25,8 @@
     .preview-buy-overlay .order-sheet{position:relative;inset:auto;width:100%;max-height:90%;display:flex;flex-direction:column;background:#fff}
     .preview-buy-overlay button{font:inherit;cursor:pointer}
     .preview-buy-overlay .sku-options>button{padding:7px 19px;border:1px solid #e6e9e3;border-radius:5px;background:#f4f5f2;color:#74816d;font-size:11px}
+    .preview-buy-overlay .sku-options>button:has(img){display:inline-flex;align-items:center;gap:6px;padding:4px 8px 4px 4px}
+    .preview-buy-overlay .sku-options>button img{width:32px;height:32px;object-fit:cover;border-radius:3px;flex:none}
     .preview-buy-overlay .sku-options>button.active{color:#2b6b57;border-color:#56836b;background:#eef5e9}
     .preview-buy-overlay .checkout-thumb img{width:100%;height:100%;object-fit:contain}
     .preview-buy-overlay .quantity-stepper button{width:24px;height:24px;border:0;border-radius:3px;background:#f1f3ee;color:#69805f}
@@ -83,6 +85,9 @@
       const options = document.createElement('div');options.className = 'sku-options';
       group.values.forEach((value, j) => {
         const button = document.createElement('button');button.type = 'button';button.textContent = value.name;
+        if (group.withImages && value.image?.src) {
+          const image = document.createElement('img');image.src = value.image.src;image.alt = '';button.prepend(image);
+        }
         button.dataset.group = i;button.dataset.previewOption = j;
         button.onclick = () => {selection[i] = j;quantity = 1;updatePurchase();}; options.append(button);
       });

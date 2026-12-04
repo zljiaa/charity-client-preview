@@ -13,14 +13,14 @@ const groups={registration:['registrationLevel','registrationAuthority','foundat
 const section=(title,body)=>'<fieldset class="foundation-classification"><legend>'+title+'</legend><div class="foundation-profile-grid">'+body+'</div></fieldset>';
 const input=(key,p,type='text',required=true)=>'<label>'+labels[key]+'<input name="'+key+'" type="'+type+'" value="'+esc(p[key])+'"'+(required?' required':'')+(key==='registrationAuthority'&&p.registrationLevel===levels[0]?' readonly':'')+'></label>';
 const select=(key,options,p)=>'<label>'+labels[key]+'<select name="'+key+'" required><option value="">请选择</option>'+options.map(v=>'<option'+(p[key]===v?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>';
-const file=(key,p)=>'<label>'+labels[key]+'<input name="'+key+'" type="file" accept="image/png,image/jpeg,application/pdf" data-foundation-upload="'+key+'"><span class="foundation-file-status" data-foundation-file="'+key+'">'+esc(p[key]?.name||'支持 JPG、PNG、PDF，最大 5 MB')+'</span></label>';
+const file=(key,p)=>'<label>'+labels[key]+'<input name="'+key+'" type="file" accept="image/png,image/jpeg,application/pdf" data-foundation-upload="'+key+'"><span class="foundation-file-summary"><span class="foundation-file-status" data-foundation-file="'+key+'">'+esc(p[key]?.name||'支持 JPG、PNG、PDF，最大 5 MB')+'</span><button type="button" class="link" data-foundation-preview="'+key+'"'+(p[key]?.data?'':' hidden')+'>预览</button></span></label>';
 function renderFields(p={}){return '<div class="foundation-fields-editor">'+section('主要公益领域（可多选）','<div class="foundation-field-options">'+fields.map((v,i)=>'<label class="foundation-field-option"><input type="checkbox" name="foundationField-'+i+'" value="'+esc(v)+'"'+((p.foundationFields||[]).includes(v)?' checked':'')+'><span>'+esc(v)+'</span></label>').join('')+'</div>')+'</div>';}
 function render(p={},options={}){if(p.registrationLevel===levels[0])p={...p,registrationAuthority:'民政部'};return '<div class="foundation-profile full wide">'+
  (options.includeRegistration===false?'':section('登记管理信息',select('registrationLevel',levels,p)+input('registrationAuthority',p)+file('foundationCertificate',p)+'<p class="foundation-hint">按登记证书及公开信息填写登记机关；登记层级表示登记管理关系。</p>'))+
  (options.includeEvaluation===false?'':section('社会组织评估',select('evaluationRating',ratings,p)+'<div class="foundation-conditional" data-foundation-condition="evaluation">'+input('evaluationAuthority',p)+input('evaluationDate',p,'date')+input('evaluationValidUntil',p,'date')+input('evaluationEvidence',p)+'</div><p class="foundation-hint">评估机关默认沿用登记管理机关，可修改。填写当前有效的评估结果；尚未参评或等级已过期，可选择“暂无有效评估等级”。评估等级作为合作参考，具体能力以项目及合作记录确认。</p>'))+
  (options.includeQualification===false?'':section('公开募捐资格',select('publicQualification',qualifications,p)+'<div class="foundation-conditional" data-foundation-condition="qualification">'+input('publicQualificationNumber',p)+input('publicQualificationAuthority',p)+input('publicQualificationDate',p,'date')+file('publicQualificationProof',p)+'</div>'))+
  (options.includeFields===false?'':renderFields(p))+'</div>';}
-function bind(form,base={}){
+function bind(form,base={},previewFile){
  const root=form,files=Object.fromEntries(fileKeys.map(k=>[k,base[k]||null]));
  let reading=0;const failures={};
  const authority=form.elements.registrationAuthority,evaluationAuthority=form.elements.evaluationAuthority;
@@ -40,14 +40,15 @@ function bind(form,base={}){
  };
  root.addEventListener('input',event=>{if(event.target===evaluationAuthority)evaluationEdited=true;else if(event.target===authority)sync();});
  root.addEventListener('change',event=>{if(event.target===evaluationAuthority)evaluationEdited=true;sync();});sync();
+ root.querySelectorAll('[data-foundation-preview]').forEach(button=>{button.hidden=!files[button.dataset.foundationPreview]?.data||!previewFile;button.addEventListener('click',event=>{event.preventDefault();const file=files[button.dataset.foundationPreview];if(file?.data&&previewFile)previewFile(file);});});
  root.querySelectorAll('[data-foundation-upload]').forEach(el=>el.addEventListener('change',()=>{
   const key=el.dataset.foundationUpload,selected=el.files[0],status=root.querySelector('[data-foundation-file="'+key+'"]');
   if(!selected)return;
   if(!['image/png','image/jpeg','application/pdf'].includes(selected.type)||selected.size>5*1024*1024){failures[key]=labels[key]+'请选择 5 MB 以内的 JPG、PNG 或 PDF 文件。';status.textContent=failures[key];el.value='';return;}
-  delete failures[key];reading++;status.textContent='读取中…';const reader=new FileReader();
+  delete failures[key];reading++;status.textContent='读取中…';const preview=root.querySelector('[data-foundation-preview="'+key+'"]');preview.disabled=true;const reader=new FileReader();
   reader.onload=()=>{files[key]={name:selected.name,type:selected.type,size:selected.size,data:reader.result};status.textContent=selected.name;};
   reader.onerror=()=>{failures[key]=labels[key]+'读取失败，请重试。';status.textContent=failures[key];};
-  reader.onloadend=()=>{reading--;};reader.readAsDataURL(selected);
+  reader.onloadend=()=>{reading--;preview.disabled=false;preview.hidden=!files[key]?.data||!previewFile;};reader.readAsDataURL(selected);
  }));
  return {snapshot(){const data=new FormData(form),p={};
   for(const key of keys.filter(k=>!fileKeys.includes(k)&&k!=='foundationFields'))p[key]=String(data.get(key)||'').trim();

@@ -108,6 +108,13 @@
    presetList.querySelectorAll('button').forEach(button=>{const selected=Number(button.dataset.donationPreset)===amount&&!custom.value;button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));});
   };
   presetList.replaceChildren(...presets.map(value=>{const button=document.createElement('button');button.type='button';button.dataset.donationPreset=value;button.textContent=value+'元';button.addEventListener('click',()=>{amount=value;custom.value='';note.hidden=true;update();});return button;}));presetList.hidden=!presets.length;
+  const presetOnly=modes.length===1&&modes[0]==='preset'&&sheet.matches('.donation-sheet');
+  sheet.classList.toggle('donation-preset-only',presetOnly);
+  if(presetOnly){
+   const row=document.createElement('div'),image=document.createElement('img');row.className='donation-preset-layout';
+   image.className='donation-preset-thumbs';image.src='assets/fortune-double-thumbs-transparent.webp';image.alt='大拇指心意签';image.width=image.height=96;
+   presetList.before(row);row.append(presetList,image);
+  }
   custom.addEventListener('input',()=>{if(custom.readOnly){custom.value=amount>0?String(amount):'';return;}amount=Number(custom.value);note.hidden=true;update();});
   const closeFortune=()=>{drawSequence++;if(!fortune)return;window.stopFortuneLayers?.(fortune.querySelector('.fortune-animation'));fortune.remove();fortune=null;surface.inert=previousInert;random.focus();};
   const draw=()=>{

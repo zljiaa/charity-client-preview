@@ -1,0 +1,65 @@
+/* Keep management information in one continuous, aligned reading column. */
+body .kv,
+body .drawer .kv,
+body .basic-info-content > .kv,
+body .order-detail-section .kv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  max-width: 920px;
+  margin: 0;
+}
+
+body .kv > div,
+body .basic-info-content > .kv > div {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  min-width: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+body .kv > div:last-child {
+  border-bottom: 0;
+}
+
+body .kv dt, body .kv dd {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+body .kv dt {
+  color: var(--muted);
+}
+
+body .kv dd {
+  min-width: 0;
+  color: var(--ink);
+}
+
+body .review-grid, body .content-detail-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+body .content-detail-preview {
+  justify-self: start;
+  width: min(100%, 340px);
+}
+
+body .form-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 600px) {
+  body .kv > div,
+  body .basic-info-content > .kv > div {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+    padding: 8px 0;
+  }
+}

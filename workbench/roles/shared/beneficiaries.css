@@ -1,0 +1,66 @@
+.beneficiary-card{padding:16px}.beneficiary-filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}.beneficiary-filters label{display:grid;gap:5px;font-size:13px}.beneficiary-filters input,.beneficiary-filters select{padding:7px 10px;border:1px solid #dce1d7;border-radius:6px;background:#fff;color:#344433}.beneficiary-filters>span{font-size:12px;color:#74816d;padding-bottom:8px}.beneficiary-table{overflow:auto}.beneficiary-table table{width:100%;border-collapse:collapse;font-size:13px}.beneficiary-table th,.beneficiary-table td{padding:10px 8px;text-align:left;border-bottom:1px solid #e8ebe4;white-space:nowrap}.beneficiary-table .beneficiary-excerpt{max-width:230px;overflow:hidden;text-overflow:ellipsis}.beneficiary-file{border:0;background:transparent;color:#456a48;font:inherit;cursor:pointer;padding:3px;overflow-wrap:anywhere;white-space:normal;text-align:left}.beneficiary-details{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px 12px;font-size:13px;line-height:1.6}.beneficiary-details dt{color:#75806f}.beneficiary-details dd{margin:0;overflow-wrap:anywhere}.beneficiary-details dd .beneficiary-file{display:block}.beneficiary-multiline{white-space:pre-wrap}.beneficiary-preview{margin-top:16px;border-top:1px solid #e5e9e1;padding-top:12px}.beneficiary-preview h2{font-size:16px}.beneficiary-preview h2 button{font-size:12px;margin-left:10px}@media(max-width:600px){.beneficiary-details{grid-template-columns:72px minmax(0,1fr);gap:8px}.beneficiary-card{padding:12px}.beneficiary-filters label{flex:1;min-width:120px}.beneficiary-filters input,.beneficiary-filters select{width:100%;box-sizing:border-box}}
+
+.personal-participation .beneficiary-entry-hint{margin-left:auto;font-size:inherit;font-weight:inherit;color:inherit;white-space:nowrap}.personal-participation .beneficiary-entry>b{margin-left:0}
+.beneficiary-client{padding:12px!important;background:#f5f6f4}
+.beneficiary-client h3{font-size:15px;font-weight:600;margin:0;color:#2c382f}
+.beneficiary-intro{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center;padding:18px 16px;background:#fff;border-radius:12px}
+.beneficiary-service-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#edf4ef;color:#2b6b57}
+.beneficiary-service-icon svg{width:24px;height:24px}
+.beneficiary-intro p{font-size:12px;color:#7b837b;margin-top:5px;line-height:1.6}
+.beneficiary-intro .button,.beneficiary-submit-bar .button{width:100%;min-height:44px;border:0;border-radius:8px;margin:0;padding:12px;font:inherit;font-size:14px;font-weight:500;background:#2b6b57;color:#fff;cursor:pointer}
+.beneficiary-intro .button{grid-column:1/-1;margin-top:2px}
+.beneficiary-section-heading{display:flex;align-items:center;gap:8px;margin:20px 2px 10px}
+.beneficiary-section-heading>span{font-size:12px;color:#889087}
+.beneficiary-empty{background:#fff;border-radius:12px;padding:30px 12px;text-align:center}
+.beneficiary-empty-icon{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 10px;border-radius:50%;background:#f3f5f1;color:#a0aa9b;font-size:28px}
+.beneficiary-empty h4{font-size:14px;font-weight:500;margin:0 0 6px;color:#596355}
+.beneficiary-empty p{font-size:12px;color:#899083}
+.beneficiary-form-section{background:#fff;border-radius:10px;padding:14px;margin-bottom:10px}
+.beneficiary-form-section h3{margin-bottom:12px}
+.beneficiary-form-section>label{display:grid;gap:7px;font-size:13px;margin-bottom:12px;color:#596355}
+.beneficiary-form-section>label:last-child{margin-bottom:0}
+.beneficiary-client input:not([type=checkbox]):not([type=file]),.beneficiary-client textarea{width:100%;box-sizing:border-box;padding:10px 11px;border:1px solid #e4e8e1;border-radius:7px;background:#fcfcfb;font:inherit;font-size:14px;line-height:1.5;color:#344433;min-width:0}
+.beneficiary-client textarea{resize:vertical;min-height:86px}
+.beneficiary-client input::placeholder,.beneficiary-client textarea::placeholder{color:#9ba195}
+.beneficiary-upload-heading{display:flex;align-items:center;gap:10px;font-size:13px;color:#596355;margin-bottom:6px}
+.beneficiary-upload-button{position:relative;padding:5px 8px;border:1px solid #e1e7de;border-radius:6px;color:#456a48;font-size:12px;cursor:pointer;overflow:hidden}
+.beneficiary-upload-button input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.beneficiary-upload-button:focus-within{outline:2px solid #719669;outline-offset:2px}
+.beneficiary-client small{font-size:11px;line-height:1.6;color:#8b9284;display:block}
+.beneficiary-client .beneficiary-consent{display:flex;align-items:flex-start;font-size:12px;line-height:1.7;gap:8px;padding:2px 3px 6px;color:#7b8474}
+.beneficiary-consent input{margin:4px 0 0;flex:none;width:15px;height:15px}
+.beneficiary-client [data-beneficiary-files]{padding:0;list-style:none;font-size:12px;overflow-wrap:anywhere;margin:8px 0 0}
+.beneficiary-client [data-beneficiary-files]:empty{display:none}
+.beneficiary-client [data-beneficiary-files] li{padding:6px 0;border-top:1px solid #f0f2ed}
+.beneficiary-client [data-beneficiary-remove]{border:0;background:transparent;color:#6b7e5d;font-size:12px;padding:3px 6px}
+.beneficiary-submit-bar{display:block;flex:none;background:white;padding:10px 14px 12px;border-top:1px solid #e8ece5}
+.beneficiary-submit-bar [data-beneficiary-feedback]{font-size:12px;line-height:1.5;color:#99553e;margin:0 0 8px;overflow-wrap:anywhere}
+.beneficiary-submit-bar [data-beneficiary-feedback]:empty{display:none}
+.beneficiary-submit-bar .button:disabled{opacity:.6;cursor:wait}
+.beneficiary-application{margin-bottom:10px;background:white;border-radius:10px;padding:14px}
+.beneficiary-application summary{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:500;list-style:none}
+.beneficiary-application summary::-webkit-details-marker{display:none}
+.beneficiary-status{margin-left:auto;background:#f2f5e9;color:#73814d;border-radius:5px;padding:3px 7px;font-size:11px;font-weight:400;flex:none}
+.beneficiary-application-meta{margin-top:8px;font-size:11px;color:#889080}
+.beneficiary-application .beneficiary-details{border-top:1px solid #edf0e9;padding-top:12px;margin-bottom:0}
+.beneficiary-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.beneficiary-empty-icon svg{width:24px;height:24px}
+.beneficiary-review-dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:12px;padding:20px;color:#344433;background:#fff;box-shadow:0 16px 48px #1d352b30}
+.beneficiary-review-dialog::backdrop{background:#152d2459}
+.beneficiary-review-dialog h2{font-size:18px;margin:0 0 16px}
+.beneficiary-review-options{display:flex;align-items:center;gap:18px;border:0;border-top:1px solid #e6ebe2;padding:12px 0;margin:16px 0 0;font-size:14px}
+.beneficiary-review-options legend{font-size:13px;padding:0 6px 0 0}
+.beneficiary-review-options label{display:flex;align-items:center;gap:5px}
+.beneficiary-review-options input{margin:0;accent-color:#2b6b57}
+.beneficiary-review-note{display:block;font-size:13px}
+.beneficiary-review-note>span{font-size:12px;color:#87907c;margin-left:6px}
+.beneficiary-review-note textarea{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:10px;border:1px solid #dce3d6;border-radius:7px;font:inherit;resize:vertical}
+.beneficiary-review-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.beneficiary-review-actions button{font:inherit;font-size:13px;border:1px solid #dce3d6;background:white;border-radius:7px;padding:8px 14px;cursor:pointer}
+.beneficiary-review-actions .beneficiary-review-submit{background:#2b6b57;color:white;border-color:#2b6b57}
+.beneficiary-review-actions button:disabled{opacity:.6;cursor:wait}
+.beneficiary-review-dialog [data-review-feedback]{font-size:12px;line-height:1.6;color:#995039;margin:8px 0 0;overflow-wrap:anywhere}
+.beneficiary-review-dialog [data-review-feedback]:empty{display:none}
+.beneficiary-status[data-status="已通过"]{background:#eaf4ed;color:#2b6b57}
+.beneficiary-status[data-status="未通过"]{background:#faeee9;color:#a1543a}
